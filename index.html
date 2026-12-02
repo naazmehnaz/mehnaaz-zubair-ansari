@@ -72,6 +72,37 @@ footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:v
 @media(max-width:1100px){.photo{right:2rem;width:190px;height:230px;font-size:3rem}}
 @media(max-width:900px){nav{padding:.8rem 1.5rem}.hero{padding:3.5rem 1.5rem;min-height:auto}.photo{position:static;transform:none;margin:2rem auto 0;width:160px;height:190px}.hero{flex-direction:column;align-items:flex-start}section{padding:3.5rem 1.5rem}.links{gap:1.2rem}}
 @media(max-width:640px){nav{flex-direction:column;align-items:flex-start;gap:.4rem}.links{width:100%;overflow-x:auto;gap:1.1rem;padding-bottom:.2rem;-webkit-overflow-scrolling:touch}.links a{white-space:nowrap;font-size:.75rem}.stats{gap:1.2rem}.stat b{font-size:1.6rem}.cta .btn{flex:1 1 100%;text-align:center}.item{padding-left:1.2rem}.cg{flex-direction:column;align-items:stretch}.ci{text-align:center}.card{padding:1.2rem}}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:56px 56px;opacity:.35;animation:grid 20s linear infinite}
+.shape{position:absolute;pointer-events:none;z-index:0}
+.s1{width:130px;height:130px;border:2px solid var(--accent);border-radius:50%;top:14%;right:34%;opacity:.35;animation:float 7s ease-in-out infinite}
+.s2{width:70px;height:70px;border:2px solid var(--gold);bottom:16%;right:12%;opacity:.45;animation:spin 18s linear infinite}
+.s3{width:18px;height:18px;background:var(--gold);border-radius:50%;top:30%;left:46%;opacity:.7;animation:float 5s ease-in-out infinite reverse}
+.s4{width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-bottom:52px solid var(--accent);bottom:12%;left:42%;opacity:.25;animation:float 9s ease-in-out infinite,spin 24s linear infinite}
+.photo{animation:bob 6s ease-in-out infinite}
+@media(max-width:900px){.photo{animation:none}.s1,.s2,.s3,.s4{opacity:.2}}
+h2{position:relative;padding-bottom:.6rem}
+h2::after{content:'';position:absolute;left:0;bottom:0;width:56px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--gold));transform-origin:left;transition:width .5s}
+section:hover h2::after{width:110px}
+#contact h2::after{left:50%;transform:translateX(-50%)}
+.links a{position:relative}
+.links a::after{content:'';position:absolute;left:0;bottom:-3px;width:100%;height:2px;background:var(--accent2);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.links a:hover::after{transform:scaleX(1)}
+.card,.btn,.ci{transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(46,134,222,.18)}
+.btn:hover,a.ci:hover{transform:translateY(-3px)}
+.btn.p{box-shadow:0 0 0 0 rgba(46,134,222,.5);animation:ring 2.4s ease-out infinite}
+.chips span{transition:transform .2s,background .2s}
+.chips span:hover{transform:scale(1.08);background:rgba(46,134,222,.22)}
+.item::before{animation:dot 2.4s ease-out infinite}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 12px))}}
+@keyframes grid{to{background-position:56px 56px}}
+@keyframes ring{70%{box-shadow:0 0 0 14px rgba(46,134,222,0)}100%{box-shadow:0 0 0 0 rgba(46,134,222,0)}}
+@keyframes dot{0%{box-shadow:0 0 0 0 rgba(46,134,222,.55)}80%,100%{box-shadow:0 0 0 10px rgba(46,134,222,0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -79,6 +110,7 @@ footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:v
 <ul class="links"><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 
 <header class="hero">
+<div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div><div class="shape s4"></div>
 <div class="hero-content">
 <div class="tag">Open to Senior Roles</div>
 <div class="name">MEHNAAZ ZUBAIR AHMED ANSARI</div>
@@ -92,7 +124,7 @@ footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:v
 <div class="cta"><a class="btn p" href="#contact">✉ Get In Touch</a><a class="btn" href="https://www.linkedin.com/in/mehnaazzubairansari/" target="_blank" rel="noopener">LinkedIn</a></div>
 </div>
 <!-- PHOTO: replace the initials with <img src="your-photo.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:14px"> -->
-<div class="photo">MA</div>
+<div class="photo"><img src="https://github.com/naazmehnaz/mehnaaz-zubair-ansari/blob/main/placeholder.jpeg" style="width:100%;height:100%;object-fit:cover;border-radius:14px"></div>
 </header>
 
 <section id="skills" class="alt">
@@ -114,7 +146,7 @@ footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:v
 <div class="tl">
 <div class="item"><div class="per">JAN 2025 — SEP 2026</div><div class="role">Tech Lead</div><div class="co">Gov2Biz</div><div class="wk">Lia (utility bill payments), Colorado (licensing), MLBO (business licenses)</div>
 <ul><li>Led a full-stack .NET team enhancing a citizen-facing utility bill payments platform for government clients, with admin reporting and site configuration.</li>
-<li>Found and fixed a critical data-upload workflow issue, improving performance from 5 minutes to 3 seconds which approximate to 90% and improved data accuracy.</li>
+<li>Found and fixed a critical file-upload workflow issue, improving performance and accuracy by 90%.</li>
 <li>Delivered secure authentication, authorization and reporting features for compliant end-user access.</li>
 <li>Lead and developer on a Colorado government licensing platform and the MLBO business license creation and renewal project, using ASP.NET Core, microservices, Razor Pages and PostgreSQL, with Claude Code and Amazon Q.</li></ul></div>
 
@@ -179,5 +211,13 @@ footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:v
 </div>
 </section>
 <footer>© 2026 Mehnaaz Zubair Ahmed Ansari · Senior Full-Stack .NET Developer &amp; Tech Lead · Mumbai</footer>
+<script>
+(function(){
+var els=document.querySelectorAll('.card,.item,.stat,.intro');
+if(!('IntersectionObserver' in window)){return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+els.forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+})();
+</script>
 </body>
 </html>
